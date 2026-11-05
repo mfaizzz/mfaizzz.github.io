@@ -1,0 +1,106 @@
+[
+  [
+    "PETRONAS Data Security",
+    "Security",
+    "Microsoft Fabric \u00b7 PySpark \u00b7 Delta \u00b7 Power BI",
+    "Independent Data Engineer with EFTECH, supporting integration and security reporting across 15 PETRONAS source systems.",
+    "Current freelance engagement",
+    "Consolidate reporting data with Fabric/PySpark and Delta processing. Build Power BI security reporting, with reconciliation of duplicate records and consistent metric definitions."
+  ],
+  [
+    "PayPal reconciliation feeds",
+    "Finance",
+    "SFTP \u00b7 Azure Blob \u00b7 Snowflake \u00b7 ADF",
+    "European financial feeds from source ingestion to RAW/ODS reconciliation data.",
+    "Delivery contribution",
+    "Contributed to SFTP and API ingestion, parity validation, feed migration and legacy retirement support."
+  ],
+  [
+    "Adobe learning & certification",
+    "Learning",
+    "Adobe ALM \u00b7 Captivate \u00b7 Snowflake",
+    "Training events and learner transcripts brought together for certification reporting.",
+    "Delivery contribution",
+    "Contributed to Azure Storage ingestion into Snowflake RAW/ODS and combined ALM/Captivate reporting, through production cutover and acceptance."
+  ],
+  [
+    "FoodPanda Taiwan orders",
+    "Commerce",
+    "Event Grid \u00b7 Azure Blob \u00b7 Snowpipe \u00b7 SQL",
+    "Event-driven order ingestion and RAW/ODS processing for third-party commerce data.",
+    "DEV / acceptance",
+    "Developed connectivity, Event Grid and Snowpipe ingestion, preprocessing, validation and operational documentation. Production cutover is not claimed as completed."
+  ],
+  [
+    "Integration authentication",
+    "Platform",
+    "Managed identity \u00b7 Key pair \u00b7 ADF \u00b7 SSIS",
+    "Security improvements for cloud orchestration and warehouse connections.",
+    "Delivery contribution",
+    "Moved pipeline connections to managed identity and key-pair authentication, alongside release coordination."
+  ],
+  [
+    "Goodays, Critzr & Yext",
+    "Customer",
+    "Azure \u00b7 Snowflake \u00b7 Outbound feeds",
+    "Store and customer-platform integrations for feedback and listings platforms.",
+    "Delivery & modernisation",
+    "Outbound feed assessment and correction for customer-feedback data, and outbound Azure changes for store listings."
+  ],
+  [
+    "Tanda & JP Kintai",
+    "Workforce",
+    "ADF \u00b7 Snowflake ODS \u00b7 SQL",
+    "Workforce ingestion, scheduling and reporting reliability across source systems.",
+    "Delivery & support",
+    "Data-quality fixes, ingestion scheduling, reporting investigations and field-mapping assessment for workforce platforms."
+  ],
+  [
+    "Order, customer & campaign data",
+    "Commerce",
+    "Snowflake \u00b7 SQL \u00b7 Stored procedures",
+    "Order, customer and campaign data processing for operational and reporting consumers.",
+    "Delivery & support",
+    "Order extract ingestion and regional merge processing; online-ordering customer profiles, RFM segments and campaign export changes."
+  ],
+  [
+    "Store master data",
+    "Platform",
+    "SQL \u00b7 JSONL \u00b7 Azure Blob \u00b7 Snowflake",
+    "Store reconciliation, synchronisation investigations and store-data exports.",
+    "Support & investigation",
+    "Store and entity relationship reconciliation, synchronisation investigations, store settings exports and stock-event data."
+  ],
+  [
+    "Finance platform modernisation",
+    "Finance",
+    "Azure \u00b7 S3 \u00b7 SSIS \u00b7 Snowflake",
+    "Feed changes, lineage assessments and legacy integration migration planning.",
+    "Mixed delivery & assessment",
+    "Finance feed changes and scheduled-task cleanup, FX lineage and migration assessment, and legacy SSIS dependency assessment."
+  ],
+  [
+    "Adyen & GMO payment feeds",
+    "Finance",
+    "SFTP \u00b7 Key Vault \u00b7 Azure \u00b7 Snowflake",
+    "Payment-provider integration and reconciliation-rule improvements.",
+    "Delivery & support",
+    "Payment terminal data investigation, secure SFTP ingestion with Key Vault, and payment-rule enhancements."
+  ],
+  [
+    "Stats NZ & operational feeds",
+    "Platform",
+    "ADF \u00b7 Snowflake \u00b7 SQL \u00b7 CSV",
+    "External data delivery, e-invoice exports and delivery-platform ingestion support.",
+    "Delivery & support",
+    "Stats NZ data-share delivery with ADF, e-invoice troubleshooting, and delivery-platform CSV schema evolution and fee investigations."
+  ],
+  [
+    "Warehouse & legacy integration",
+    "Platform",
+    "Snowflake Scripting \u00b7 Python \u00b7 SSIS \u00b7 Git",
+    "Stored-procedure reliability, runtime maintenance and migration support.",
+    "Delivery & assessment",
+    "Error handling, JavaScript-to-Snowflake Scripting refactoring, Python runtime upgrades, pipeline analysis, Lambda-to-ADF migration and SSIS retirement."
+  ]
+]
