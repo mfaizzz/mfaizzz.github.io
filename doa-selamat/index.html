@@ -139,13 +139,14 @@
   nav.bar svg{width:22px;height:22px;stroke:var(--wine);fill:none;stroke-width:1.4}
 
   #petals{position:fixed;inset:0;pointer-events:none;z-index:60}
-  #musicBtn{position:fixed;right:max(14px,calc(50% - 226px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:25;width:46px;height:46px;border-radius:50%;
-    border:1px solid var(--line);background:rgba(251,247,239,.95);color:var(--wine);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(94,22,32,.18)}
-  #musicBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
-  #musicBtn.on svg{animation:spin 4s linear infinite}
-  #musicBtn .off-icon{display:none} #musicBtn:not(.on) .on-icon{display:none} #musicBtn:not(.on) .off-icon{display:block}
-  @keyframes spin{to{rotate:360deg}}
-  body.locked #musicBtn{visibility:hidden}
+  #music{position:fixed;right:max(12px,calc(50% - 228px));bottom:calc(76px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:.45rem;
+    background:rgba(251,247,239,.96);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 6px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  #ytWrap{width:64px;height:36px;border-radius:999px;overflow:hidden;background:#ddd;flex:none}
+  #ytWrap iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+  #musicBtn{width:38px;height:38px;border-radius:50%;border:0;background:var(--wine);color:var(--ivory);display:grid;place-items:center;cursor:pointer}
+  #musicBtn svg{width:18px;height:18px;fill:currentColor}
+  #musicBtn .i-pause{display:none} #musicBtn.on .i-pause{display:block} #musicBtn.on .i-play{display:none}
+  body.locked #music{visibility:hidden}
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
@@ -205,11 +206,14 @@
 </div>
 
 <canvas id="petals"></canvas>
-<audio id="bgm" src="selawat-instrumental.mp3" loop preload="auto"></audio>
-<button id="musicBtn" type="button" aria-label="Muzik: hidup/mati" aria-pressed="false">
-  <svg class="on-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>
-  <svg class="off-icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
-</button>
+<audio id="bgm" src="selawat-instrumental.mp3" loop preload="none"></audio>
+<div id="music" aria-label="Muzik latar">
+  <div id="ytWrap"><div id="yt"></div></div>
+  <button id="musicBtn" type="button" aria-label="Main / jeda muzik" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+</div>
 
 <!-- Cover -->
 <div id="cover" role="dialog" aria-label="Jemputan">
@@ -341,7 +345,7 @@
 <script>
 /* ===== Configuration ===== */
 // Google Apps Script Web App URL (ends with /exec).
-const RSVP_ENDPOINT = "";
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwIXGGVZT5zPDMsrfSlBdJ1se1qPdpCQR7Adj5_CsL15ytni_47k_K-aL5Pkf3_iQlIeQ/exec";
 const WA_NUMBER = "60182289770";            // En Shafari bin Yahaya
 const EVENT_START = "2026-12-26T08:30:00+08:00";
 const ADDRESS = "No 76, Jln Anggek, Kg Tersusun Kopisan Baru, 31600 Gopeng, Perak";
@@ -374,22 +378,46 @@ function drawPetals(){
   raf = petals.length ? requestAnimationFrame(drawPetals) : (cx.clearRect(0,0,cv.width,cv.height), 0);
 }
 
-/* ===== Background music (starts on the tap that opens the card) ===== */
+/* ===== Background music: YouTube selawat from 1:00, local instrumental as fallback ===== */
+const YT_ID = "K0F4iQuTtdM", YT_START = 60;
 const bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn");
-let wantMusic = false;
-function setMusicUI(on){ musicBtn.classList.toggle("on", on); musicBtn.setAttribute("aria-pressed", on); }
+let yt = null, ytReady = false, ytFailed = false, wantMusic = false, playing = false;
+function setMusicUI(on){ playing = on; musicBtn.classList.toggle("on", on); musicBtn.setAttribute("aria-pressed", on); }
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player("yt", { videoId: YT_ID, width: 64, height: 36,
+    playerVars: { start: YT_START, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3 },
+    events: {
+      onReady: () => { ytReady = true; if (wantMusic) startYT(); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) setMusicUI(true);
+        else if (e.data === YT.PlayerState.PAUSED) setMusicUI(false);
+        else if (e.data === YT.PlayerState.ENDED) { yt.seekTo(YT_START, true); yt.playVideo(); }
+      },
+      onError: () => { ytFailed = true; if (wantMusic) startLocal(); }
+    } });
+};
+(function(){ const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; t.onerror = ytGiveUp; document.head.appendChild(t); })();
+function startYT(){ yt.unMute(); yt.setVolume(80); yt.seekTo(YT_START, true); yt.playVideo(); }
+function startLocal(){ bgm.volume = .7; bgm.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false)); }
 function playMusic(){
-  wantMusic = true; bgm.volume = 0;
-  bgm.play().then(() => { setMusicUI(true); let v = 0; const f = setInterval(() => { v = Math.min(.7, v + .05); bgm.volume = v; if (v >= .7) clearInterval(f); }, 120); })
-    .catch(() => setMusicUI(false));
+  wantMusic = true;
+  if (ytReady && !ytFailed) { yt.unMute(); yt.playVideo(); if (!playing && yt.getCurrentTime() < YT_START) yt.seekTo(YT_START, true); }
+  else if (ytFailed) startLocal();
+  // else: onReady starts it
 }
-function stopMusic(){ wantMusic = false; bgm.pause(); setMusicUI(false); }
-musicBtn.addEventListener("click", () => bgm.paused ? playMusic() : stopMusic());
-document.addEventListener("visibilitychange", () => { if (document.hidden) bgm.pause(); else if (wantMusic) bgm.play().catch(() => {}); });
+function stopMusic(){ wantMusic = false; if (yt && ytReady) yt.pauseVideo(); bgm.pause(); setMusicUI(false); }
+musicBtn.addEventListener("click", () => playing ? stopMusic() : playMusic());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (yt && ytReady) yt.pauseVideo(); bgm.pause(); }
+  else if (wantMusic) playMusic();
+});
+function ytGiveUp(){ if (!ytReady && !ytFailed) { ytFailed = true; if (wantMusic) startLocal(); } }
+setTimeout(ytGiveUp, 6000); // YouTube blocked or slow: use local track
 
 /* ===== Cover ===== */
 document.getElementById("openBtn").addEventListener("click", () => {
-  playMusic();
+  if (ytReady && !ytFailed) startYT(); else playMusic();
+  wantMusic = true;
   document.getElementById("cover").classList.add("open");
   document.body.classList.remove("locked");
   setTimeout(() => petalShower(), 300);
