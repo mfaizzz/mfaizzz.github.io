@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Setup RSVP Google Sheet</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#25303b;background:#fff7ea;padding:1rem}
+  main{max-width:520px;margin:0 auto}
+  h1{font-size:1.5rem;color:#0e8a8c;margin:.5rem 0 1rem}
+  ol{list-style:none;counter-reset:s;display:grid;gap:.9rem}
+  li{counter-increment:s;background:#fff;border-radius:18px;padding:1rem 1rem 1rem 3.4rem;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  li::before{content:counter(s);position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:#ff7a59;color:#fff;
+    font-weight:800;display:grid;place-items:center}
+  b{color:#0e8a8c}
+  .btn{display:inline-block;margin-top:.6rem;border:0;border-radius:999px;padding:.7rem 1.2rem;background:#0e8a8c;color:#fff;font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .btn.alt{background:#ff7a59}
+  code{background:#eef7f5;padding:.1rem .35rem;border-radius:6px;font-size:.92em}
+  input{width:100%;margin-top:.6rem;font:inherit;padding:.7rem;border:2px solid #cfeee6;border-radius:12px}
+  .ok{color:#178a4b;font-weight:800;margin-top:.5rem}
+  .err{color:#c0392b;font-weight:800;margin-top:.5rem}
+  small{color:#5d6b78}
+</style>
+</head>
+<body>
+<main>
+  <h1>Setup RSVP ke Google Sheet (guna telefon)</h1>
+  <ol>
+    <li>Tekan butang ini untuk <b>salin kod</b>.<br>
+      <button class="btn alt" id="copy" type="button">📋 Salin Kod</button>
+      <div id="copyMsg"></div></li>
+    <li>Buka <b>Chrome</b>, pergi ke <code>script.new</code> (log masuk akaun Google anda).<br>
+      Tekan <b>⋮</b> (atas kanan) dan tandakan <b>Desktop site</b> supaya editor penuh dipaparkan.<br>
+      <a class="btn" href="https://script.new" target="_blank" rel="noopener">Buka script.new</a></li>
+    <li>Dalam <code>Code.gs</code>: tekan lama dalam kotak kod → <b>Select all</b> → <b>Paste</b>.<br>Tekan ikon 💾 untuk <b>Save</b>.</li>
+    <li>Di bar atas, pastikan fungsi <b>setup</b> dipilih, tekan <b>▷ Run</b>.<br>
+      Bila diminta: <b>Review permissions</b> → pilih akaun → <b>Advanced</b> → <b>Go to project (unsafe)</b> → <b>Allow</b>.<br>
+      <small>Ini skrip anda sendiri, jadi amaran ini normal. Sheet "RSVP Majlis Doa Selamat" akan dicipta dalam Google Drive anda.</small></li>
+    <li>Tekan <b>Deploy</b> → <b>New deployment</b> → ikon ⚙️ → <b>Web app</b>.<br>
+      Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. Tekan <b>Deploy</b>.</li>
+    <li>Salin <b>Web app URL</b> (berakhir dengan <code>/exec</code>) dan tampal di sini untuk uji:
+      <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+      <button class="btn" id="test" type="button">✅ Uji Sambungan</button>
+      <div id="testMsg"></div></li>
+    <li>Jika berjaya, hantar URL itu kepada Claude dalam chat untuk dipasang pada kad jemputan.</li>
+  </ol>
+</main>
+<script>
+let code = "";
+fetch("rsvp-apps-script.gs").then(r => r.ok ? r.text() : Promise.reject()).then(t => code = t).catch(() => {});
+document.getElementById("copy").onclick = async () => {
+  const m = document.getElementById("copyMsg");
+  if (!code) { m.className = "err"; m.textContent = "Kod belum dimuat. Refresh dan cuba lagi."; return; }
+  try { await navigator.clipboard.writeText(code); }
+  catch { const ta = document.createElement("textarea"); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  m.className = "ok"; m.textContent = "Disalin! (" + code.split("\n").length + " baris)";
+};
+document.getElementById("test").onclick = async () => {
+  const m = document.getElementById("testMsg"), u = document.getElementById("url").value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) { m.className = "err"; m.textContent = "URL mesti bermula https://script.google.com/macros/s/ dan berakhir /exec"; return; }
+  m.className = ""; m.textContent = "Menguji...";
+  try {
+    const j = await (await fetch(u)).json();
+    if (j.ok && j.service === "rsvp") { m.className = "ok"; m.textContent = "Berjaya! Sambungan OK. Hantar URL ini kepada Claude."; }
+    else throw 0;
+  } catch { m.className = "err"; m.textContent = "Gagal. Semak 'Who has access: Anyone' dan cuba Deploy semula."; }
+};
+</script>
+</body>
+</html>
