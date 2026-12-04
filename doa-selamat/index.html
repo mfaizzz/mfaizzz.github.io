@@ -9,202 +9,239 @@
 <meta property="og:title" content="Jemputan Majlis Doa Selamat | Shafari &amp; Zuliyana">
 <meta property="og:description" content="Sabtu, 26 Disember 2026 • 8.30 pagi • Gopeng. Tekan untuk lihat jemputan dan sahkan kehadiran.">
 <meta property="og:url" content="https://mfaizzz.github.io/doa-selamat/">
-<meta name="theme-color" content="#fff4e0">
+<meta name="theme-color" content="#5e1620">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
-    --teal:#0e8a8c; --teal-2:#14b3a6; --mint:#d9f5ee; --gold:#f0a91b; --sun:#ffd166;
-    --coral:#ff7a59; --pink:#ffb4c2; --cream:#fffaf0; --ink:#25303b; --muted:#5d6b78;
+    --wine:#5e1620; --wine-2:#7d2632; --rose:#e88bb0; --blush:#f7d3e0; --ivory:#fbf7ef; --ivory-2:#f4ecdd;
+    --sage:#6f7f5a; --ink:#3a1b20; --muted:#7a5a5f; --line:rgba(94,22,32,.22);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;
-    background:linear-gradient(180deg,#ffe9c7 0%,#ffd9d2 35%,#d6f2ec 70%,#cfe9ff 100%) fixed;-webkit-font-smoothing:antialiased}
+  body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
   body.locked{overflow:hidden}
-  .script{font-family:"Great Vibes",cursive;font-weight:400}
-  .fun{font-family:"Fredoka",sans-serif}
+  body.locked main,body.locked nav.bar{visibility:hidden}
+  .script{font-family:"Pinyon Script",cursive;font-weight:400}
+  .label{font:500 .68rem "Montserrat",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--wine)}
 
-  /* ---------- Floating decor ---------- */
-  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .sky span{position:absolute;opacity:.85;animation:float 7s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
-  @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  /* ---------- Misty lake scene (parallax) ---------- */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#f9e6ea 0%,#fbf1ea 38%,#f3ece3 60%,#e9e4dc 100%)}
+  .scene svg{position:absolute;left:0;width:100%;will-change:translate}
+  .mist{position:absolute;left:-30%;width:160%;height:70px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(18px);animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+  .sway{transform-origin:10% 0;animation:sway 7s ease-in-out infinite alternate}
+  @keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
 
   /* ---------- Cover ---------- */
-  #cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    padding:2rem 1.4rem;background:linear-gradient(170deg,#fff1d6 0%,#ffd6cf 45%,#c9f0e6 100%);transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .9s}
-  #cover.open{transform:translateY(-100%);opacity:0;pointer-events:none}
-  .plane{position:absolute;top:14%;left:-90px;font-size:2.6rem;animation:fly 9s linear infinite}
-  @keyframes fly{0%{left:-90px;transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-30px) rotate(-12deg)}100%{left:110%;transform:translateY(-10px) rotate(-8deg)}}
-  .card-cover{background:rgba(255,255,255,.75);backdrop-filter:blur(4px);border-radius:28px;padding:2.2rem 1.5rem 2rem;max-width:370px;width:100%;
-    box-shadow:0 20px 50px rgba(14,138,140,.18);border:3px dashed rgba(14,138,140,.35);position:relative}
-  .badge{display:inline-block;background:var(--teal);color:#fff;font:600 .8rem "Fredoka",sans-serif;letter-spacing:.15em;padding:.35rem .9rem;border-radius:999px}
-  #cover h1{font-family:"Fredoka",sans-serif;font-size:2.4rem;line-height:1.1;color:var(--teal);margin:1rem 0 .2rem}
-  #cover .umrah{font:600 1rem "Fredoka",sans-serif;color:var(--coral);letter-spacing:.06em}
-  #cover .who{font-size:2.6rem;color:var(--ink);margin:.5rem 0 .2rem;line-height:1.1}
-  #cover .when{font-weight:800;color:var(--muted);letter-spacing:.08em}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 1.05rem "Fredoka",sans-serif;letter-spacing:.03em;
-    border:0;color:#fff;border-radius:999px;padding:.85rem 1.6rem;background:linear-gradient(135deg,var(--coral),#ff9f45);cursor:pointer;
-    text-decoration:none;box-shadow:0 8px 0 #d85f3f,0 14px 24px rgba(255,122,89,.35);transition:transform .12s,box-shadow .12s}
-  .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #d85f3f,0 6px 12px rgba(255,122,89,.3)}
-  .btn.teal{background:linear-gradient(135deg,var(--teal),var(--teal-2));box-shadow:0 7px 0 #0a6668,0 12px 22px rgba(14,138,140,.3)}
-  .btn.teal:active{box-shadow:0 2px 0 #0a6668}
-  .btn.waze{background:linear-gradient(135deg,#33ccff,#1fa3e0);box-shadow:0 7px 0 #1680b3,0 12px 22px rgba(51,204,255,.3)}
-  .btn.waze:active{box-shadow:0 2px 0 #1680b3}
-  .btn.light{background:#fff;color:var(--teal);box-shadow:0 6px 0 #b9e6dc,0 10px 18px rgba(14,138,140,.15)}
-  .btn.light:active{box-shadow:0 2px 0 #b9e6dc}
-  #openBtn{margin-top:1.6rem;animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-  .tap{margin-top:1.2rem;font-size:.85rem;color:var(--muted)}
+  #cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1.5rem;
+    background:linear-gradient(180deg,rgba(249,230,234,.35),rgba(251,247,239,.15));transition:opacity 1.1s ease,transform 1.1s ease}
+  #cover.open{opacity:0;transform:scale(1.06);pointer-events:none}
+  .cover-card{position:relative;width:100%;max-width:360px;text-align:center;padding:3rem 1.6rem 2.6rem;background:rgba(251,247,239,.9);
+    backdrop-filter:blur(3px);border:1px solid var(--line);box-shadow:0 30px 60px rgba(94,22,32,.12)}
+  .cover-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+  .cover-card h1{font-weight:500;font-size:2.35rem;line-height:1.05;color:var(--wine);margin:.9rem 0 .3rem;letter-spacing:.02em}
+  .cover-card .sub{font-style:italic;color:var(--muted)}
+  .cover-card .who{font-size:2.7rem;color:var(--wine);line-height:1.15;margin:1rem 0 .6rem}
+  .cover-card .when{font:500 .78rem "Montserrat",sans-serif;letter-spacing:.3em;color:var(--ink)}
+  .orchid-corner{position:absolute;width:150px;pointer-events:none}
+  .orchid-corner.tl{top:-58px;left:-46px}
+  .orchid-corner.br{bottom:-56px;right:-44px;transform:rotate(180deg)}
 
-  /* ---------- Main ---------- */
-  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:1.2rem 1rem 7rem}
-  .panel{background:rgba(255,255,255,.88);border-radius:26px;padding:2rem 1.4rem;margin-bottom:1.1rem;text-align:center;
-    box-shadow:0 12px 30px rgba(37,48,59,.08);position:relative;overflow:hidden}
-  .panel .emoji{font-size:2rem;line-height:1;display:block;margin-bottom:.4rem}
-  .bismillah{font-family:"Amiri",serif;font-size:1.9rem;color:var(--teal);direction:rtl;margin:.2rem 0 .8rem}
-  .chip{display:inline-block;background:var(--mint);color:var(--teal);font:600 .78rem "Fredoka",sans-serif;letter-spacing:.14em;
-    text-transform:uppercase;padding:.3rem .85rem;border-radius:999px}
-  h2{font-family:"Fredoka",sans-serif;font-size:1.9rem;line-height:1.15;color:var(--teal);margin:.6rem 0 .3rem}
-  .names .script{font-size:2.5rem;color:var(--coral);display:block;line-height:1.1}
-  .names .full{font-weight:800;font-size:1.02rem;color:var(--ink)}
-  .names .amp{font:600 1.5rem "Fredoka",sans-serif;color:var(--gold);display:block;margin:.4rem 0}
-  .hero-ill{width:180px;margin:0 auto .4rem;display:block}
-  p+p{margin-top:.6rem}
-  .hon{font-weight:800;color:var(--teal)}
-  .soft{color:var(--muted);font-style:italic}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:500 .78rem "Montserrat",sans-serif;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ivory);background:var(--wine);border:1px solid var(--wine);border-radius:999px;padding:.95rem 1.6rem;
+    text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+  .btn:hover{background:var(--wine-2)} .btn:active{transform:translateY(1px)}
+  .btn.outline{background:transparent;color:var(--wine)}
+  .btn.outline:hover{background:rgba(94,22,32,.06)}
+  #openBtn{margin-top:2rem}
 
-  .date-big{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1rem 0}
-  .date-big .d{font:700 3.6rem/1 "Fredoka",sans-serif;color:var(--coral)}
-  .date-big .side{font:600 1rem "Fredoka",sans-serif;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;
-    background:var(--mint);border-radius:14px;padding:.45rem .7rem}
-  .timeline{text-align:left;margin-top:.6rem;display:grid;gap:.7rem}
-  .timeline div{display:flex;align-items:center;gap:.8rem;background:#fff7e6;border-radius:16px;padding:.8rem .9rem}
-  .timeline .ic{font-size:1.6rem}
-  .timeline b{display:block;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--ink)}
-  .timeline small{color:var(--muted);font-size:.95rem;font-weight:700}
+  /* ---------- Content ---------- */
+  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 0 7rem}
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.6rem}
+  .bismillah{font-family:"Amiri",serif;font-size:1.9rem;color:var(--wine);direction:rtl;margin-bottom:1.6rem}
+  .hero h2{font-weight:500;font-size:2.6rem;line-height:1.05;color:var(--wine);margin:.7rem 0 .2rem}
+  .hero .sub{font-style:italic;color:var(--muted);font-size:1.15rem}
+  .names{margin-top:1.8rem}
+  .names .script{display:block;font-size:3.3rem;color:var(--wine);line-height:1.1}
+  .names .full{display:block;font:500 .72rem "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.1rem}
+  .names .amp{display:block;font-style:italic;font-size:1.8rem;color:var(--rose);margin:.5rem 0}
+  .scroll-hint{margin-top:2.6rem;font:500 .65rem "Montserrat",sans-serif;letter-spacing:.3em;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
 
-  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1.2rem}
-  .countdown div{border-radius:16px;padding:.7rem 0;color:#fff}
-  .countdown div:nth-child(1){background:var(--coral)} .countdown div:nth-child(2){background:var(--gold)}
-  .countdown div:nth-child(3){background:var(--teal-2)} .countdown div:nth-child(4){background:var(--teal)}
-  .countdown b{display:block;font:700 1.8rem/1.1 "Fredoka",sans-serif}
-  .countdown span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
-  .row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}
-  .row .btn{flex:1 1 140px;font-size:.92rem;padding:.75rem .7rem;white-space:nowrap}
+  .sheet{background:rgba(251,247,239,.94);margin:0 .9rem 1.1rem;padding:2.6rem 1.5rem;text-align:center;border:1px solid var(--line);position:relative}
+  .sheet::before{content:"";position:absolute;inset:6px;border:1px solid rgba(94,22,32,.1);pointer-events:none}
+  .sheet h3{font-weight:500;font-size:2rem;line-height:1.1;color:var(--wine);margin:.7rem 0 .4rem}
+  .rule{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:1.2rem auto}
+  .rule::before,.rule::after{content:"";height:1px;width:60px;background:var(--line)}
+  .rule svg{width:22px;height:22px}
+  .sheet p+p{margin-top:.7rem}
+  .hon{font:500 .66rem "Montserrat",sans-serif;letter-spacing:.08em;color:var(--wine);line-height:1.9}
+  .soft{font-style:italic;color:var(--muted)}
 
-  .addr{font-weight:700;font-size:1.05rem;margin:.6rem 0 1rem}
-  .map{width:100%;height:230px;border:0;border-radius:18px;display:block;background:var(--mint)}
+  .date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.9rem;margin:1.4rem 0}
+  .date .side{font:500 .7rem "Montserrat",sans-serif;letter-spacing:.3em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.55rem 0}
+  .date .d{font-size:4.4rem;line-height:.9;color:var(--wine);font-weight:500}
+  .sched{border-top:1px solid var(--line);margin-top:.4rem}
+  .sched div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem .2rem;border-bottom:1px solid var(--line);text-align:left}
+  .sched b{font-weight:600;font-size:1.15rem}
+  .sched span{font:500 .78rem "Montserrat",sans-serif;letter-spacing:.08em;color:var(--wine);white-space:nowrap}
 
-  .doa .ar{font-family:"Amiri",serif;font-size:1.4rem;direction:rtl;color:var(--teal);line-height:1.9;margin-bottom:.5rem}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.6rem;border:1px solid var(--line)}
+  .countdown div{padding:.8rem 0}
+  .countdown div+div{border-left:1px solid var(--line)}
+  .countdown b{display:block;font-size:2rem;font-weight:500;color:var(--wine);line-height:1.1}
+  .countdown span{font:500 .6rem "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .stack{display:grid;gap:.7rem;margin-top:1.5rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.5rem}
+  .two .btn,.stack .btn{padding:.9rem .4rem;font-size:.68rem;letter-spacing:.1em;white-space:nowrap}
 
-  .contact a.wa{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1rem;text-decoration:none;color:var(--ink);
-    background:#effcf4;border:2px solid #25d366;border-radius:18px;padding:.9rem 1rem;text-align:left}
-  .contact .who{font-weight:800}
-  .contact .num{color:var(--muted);font-weight:700}
-  .contact .ic{flex:none;width:46px;height:46px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+  .addr{font-size:1.2rem;margin:.8rem 0 1.2rem}
+  .map{width:100%;height:220px;border:1px solid var(--line);display:block;background:var(--ivory-2);filter:sepia(.15) saturate(.9)}
+
+  .doa .ar{font-family:"Amiri",serif;font-size:1.45rem;direction:rtl;color:var(--wine);line-height:1.9;margin-bottom:.7rem}
+
+  .contact a.wa{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.2rem;text-decoration:none;color:var(--ink);
+    border:1px solid var(--line);padding:1rem;text-align:left;background:#fff}
+  .contact .who{font-weight:600;font-size:1.15rem}
+  .contact .num{font:500 .8rem "Montserrat",sans-serif;letter-spacing:.08em;color:var(--muted)}
+  .contact .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center}
 
   /* RSVP */
-  form{text-align:left;margin-top:1.2rem;display:grid;gap:1rem}
-  label{font:600 .85rem "Fredoka",sans-serif;letter-spacing:.06em;color:var(--teal);display:block;margin-bottom:.3rem}
-  input,select,textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:2px solid #cfeee6;border-radius:14px;padding:.7rem .85rem;outline:none}
-  input:focus,select:focus,textarea:focus{border-color:var(--teal-2);box-shadow:0 0 0 4px rgba(20,179,166,.18)}
-  .choice{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:relative}
+  form{text-align:left;margin-top:1.4rem;display:grid;gap:1.1rem}
+  .f-label{font:500 .66rem "Montserrat",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);display:block;margin-bottom:.35rem}
+  input,textarea{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:.7rem .85rem;outline:none}
+  input:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(94,22,32,.08)}
+  .choice{display:grid;grid-template-columns:1fr 1fr;position:relative;border:1px solid var(--line)}
   .choice input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-  .choice label.opt{margin:0;font:600 1.02rem "Fredoka",sans-serif;letter-spacing:0;color:var(--ink);text-align:center;cursor:pointer;
-    border:2px solid #cfeee6;border-radius:14px;padding:.7rem;background:#fff;transition:all .15s}
-  #hadir:checked+label.opt{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.03)}
-  #tidak:checked+label.opt{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.03)}
-  .choice input:focus-visible+label.opt{box-shadow:0 0 0 4px rgba(20,179,166,.3)}
-  .stepper{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#fff;border:2px solid #cfeee6;border-radius:14px;padding:.35rem}
-  .stepper button{width:46px;height:46px;border-radius:12px;border:0;background:var(--mint);color:var(--teal);font:700 1.5rem "Fredoka",sans-serif;cursor:pointer}
-  .stepper output{font:700 1.3rem "Fredoka",sans-serif;color:var(--ink)}
+  .choice label{margin:0;text-align:center;cursor:pointer;padding:.8rem;background:#fff;font:500 .74rem "Montserrat",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);transition:background .2s,color .2s}
+  .choice label+input+label{border-left:1px solid var(--line)}
+  .choice input:checked+label{background:var(--wine);color:var(--ivory)}
+  .choice input:focus-visible+label{outline:2px solid var(--rose);outline-offset:-4px}
+  .stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff}
+  .stepper button{width:52px;height:50px;border:0;background:transparent;color:var(--wine);font-size:1.6rem;cursor:pointer}
+  .stepper output{font-size:1.3rem;font-weight:600}
   .hidden{display:none!important}
-  form .btn{width:100%;margin-top:.4rem}
+  form .btn{width:100%;margin-top:.3rem}
   .btn[disabled]{opacity:.6;cursor:wait}
-  .msg{border-radius:16px;padding:1.1rem;text-align:center;margin-top:1rem;font-weight:700}
-  .msg.ok{background:#e6f8ef;border:2px solid #7fd8a6}
-  .msg.err{background:#fff0ec;border:2px solid #ffb39f}
+  .msg{padding:1.1rem;text-align:center;margin-top:1rem;font-size:1.1rem;border:1px solid var(--line)}
+  .msg.ok{background:#f6f1e6;border-color:var(--sage)}
+  .msg.err{background:#fbeef1;border-color:#d79aac}
   .msg .btn{margin-top:.9rem}
 
-  footer{text-align:center;color:var(--muted);font-weight:700;padding:.5rem 1rem 1rem}
+  footer{text-align:center;padding:1.5rem 1rem 1rem}
+  footer .script{font-size:2.2rem;color:var(--wine)}
 
-  /* Bottom bar */
-  nav.bar{position:fixed;left:50%;bottom:.6rem;transform:translateX(-50%);width:calc(100% - 1.2rem);max-width:460px;z-index:20;
-    display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:22px;
-    box-shadow:0 10px 30px rgba(37,48,59,.18);padding:.45rem .2rem calc(.45rem + env(safe-area-inset-bottom)*.5)}
-  nav.bar a{display:flex;flex-direction:column;align-items:center;gap:.1rem;color:var(--teal);text-decoration:none;font:600 .78rem "Fredoka",sans-serif;padding:.25rem 0}
-  nav.bar .i{font-size:1.35rem;line-height:1.2}
+  nav.bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);
+    background:rgba(251,247,239,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:.55rem 0 calc(.55rem + env(safe-area-inset-bottom))}
+  nav.bar a{display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--wine);text-decoration:none;font:500 .6rem "Montserrat",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+  nav.bar svg{width:22px;height:22px;stroke:var(--wine);fill:none;stroke-width:1.4}
 
-  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:60}
 
-  .reveal{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1.3)}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}#cover{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="locked">
 
-<canvas id="confetti"></canvas>
+<!-- Reusable original artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="pet" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#fff2f7"/><stop offset=".55" stop-color="#f7bfd4"/><stop offset="1" stop-color="#e488ad"/></radialGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2306a"/><stop offset="1" stop-color="#8a1a45"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfe2"/><stop offset="1" stop-color="#c9d2cc"/></linearGradient>
+    <symbol id="orchid" viewBox="-50 -50 100 100">
+      <ellipse cx="0" cy="-24" rx="11" ry="24" fill="url(#pet)"/>
+      <ellipse cx="-17" cy="17" rx="10" ry="24" fill="url(#pet)" transform="rotate(38 -17 17)"/>
+      <ellipse cx="17" cy="17" rx="10" ry="24" fill="url(#pet)" transform="rotate(-38 17 17)"/>
+      <ellipse cx="-22" cy="-4" rx="23" ry="19" fill="url(#pet)" transform="rotate(-15 -22 -4)"/>
+      <ellipse cx="22" cy="-4" rx="23" ry="19" fill="url(#pet)" transform="rotate(15 22 -4)"/>
+      <path d="M-9 6 C-12 18 -6 27 0 27 C6 27 12 18 9 6 C5 10 -5 10 -9 6Z" fill="url(#lip)"/>
+      <path d="M-6 6 Q0 -2 6 6" fill="#f3d36b"/>
+      <ellipse cx="0" cy="0" rx="3.4" ry="5" fill="#fffaf0"/>
+      <g stroke="#d16b98" stroke-width=".7" opacity=".45" fill="none"><path d="M-22 -4 L-38 -10M-22 -4 L-36 2M22 -4 L38 -10M22 -4 L36 2"/></g>
+    </symbol>
+    <symbol id="bud" viewBox="-12 -16 24 32"><ellipse cx="0" cy="0" rx="9" ry="13" fill="url(#pet)"/><path d="M0 -13 Q3 0 0 13" stroke="#e488ad" stroke-width="1" fill="none"/></symbol>
+    <symbol id="spray" viewBox="0 0 220 220">
+      <path d="M6 4 C60 18 110 40 150 86 C176 116 190 150 198 196" stroke="#6f7f5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="22" cy="20" rx="26" ry="9" fill="#7f9165" transform="rotate(28 22 20)"/>
+      <use href="#orchid" x="22" y="6" width="76" height="76"/>
+      <use href="#orchid" x="82" y="34" width="64" height="64"/>
+      <use href="#orchid" x="124" y="78" width="52" height="52"/>
+      <use href="#bud" x="164" y="132" width="18" height="24"/>
+      <use href="#bud" x="182" y="164" width="13" height="18"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 22 22"><path d="M11 3v16M11 9c-3-1-5-3-5-6M11 13c3-1 5-3 5-6" stroke="#5e1620" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="11" cy="3" r="1.6" fill="#e88bb0"/></symbol>
+  </defs>
+</svg>
 
-<div class="sky" aria-hidden="true">
-  <span style="top:8%;left:6%;font-size:1.6rem;animation-delay:-1s">🌙</span>
-  <span style="top:18%;right:8%;font-size:1.1rem;animation:twinkle 2.4s infinite">✨</span>
-  <span style="top:42%;left:3%;font-size:1rem;animation:twinkle 3s infinite -1s">⭐</span>
-  <span style="top:62%;right:4%;font-size:1.5rem;animation-delay:-3s">☁️</span>
-  <span style="top:80%;left:7%;font-size:1.1rem;animation:twinkle 2.8s infinite -.5s">✨</span>
-  <span style="top:30%;right:3%;font-size:1.4rem;animation-delay:-5s">☁️</span>
+<!-- Misty lake panorama -->
+<div class="scene" aria-hidden="true">
+  <svg data-speed="0.05" viewBox="0 0 480 320" preserveAspectRatio="xMidYMax slice" style="top:12vh;height:46vh">
+    <circle cx="340" cy="120" r="46" fill="#fbe1e4" opacity=".8"/>
+    <path d="M0 230 L60 170 L110 200 L170 130 L230 190 L290 150 L350 185 L410 140 L480 180 V320 H0Z" fill="#e7cfd6" opacity=".7"/>
+  </svg>
+  <svg data-speed="0.12" viewBox="0 0 480 320" preserveAspectRatio="xMidYMax slice" style="top:26vh;height:40vh">
+    <path d="M0 230 C60 190 120 200 170 215 C230 180 300 185 360 210 C410 195 450 200 480 210 V320 H0Z" fill="#cdb9be"/>
+  </svg>
+  <div class="mist" data-speed="0.15" style="top:52vh"></div>
+  <svg data-speed="0.2" viewBox="0 0 480 200" preserveAspectRatio="none" style="top:58vh;height:44vh">
+    <rect width="480" height="200" fill="url(#lake)"/>
+    <g stroke="#fff" stroke-width="1.2" opacity=".7" stroke-linecap="round"><path d="M40 30h60M180 52h90M320 26h70M90 90h120M300 110h110M30 150h80M220 170h120"/></g>
+  </svg>
+  <div class="mist" data-speed="0.25" style="top:66vh;animation-delay:-9s;opacity:.85"></div>
+  <svg class="sway" data-speed="0.35" viewBox="0 0 220 220" style="top:-30px;left:-40px;width:230px"><use href="#spray"/></svg>
+  <svg viewBox="0 0 220 220" style="top:auto;bottom:40px;left:auto;right:-36px;width:150px;transform:rotate(180deg);opacity:.9"><use href="#spray"/></svg>
 </div>
+
+<canvas id="petals"></canvas>
 
 <!-- Cover -->
 <div id="cover" role="dialog" aria-label="Jemputan">
-  <span class="plane" aria-hidden="true">✈️</span>
-  <div class="card-cover">
-    <span class="badge">JEMPUTAN</span>
+  <div class="cover-card">
+    <svg class="orchid-corner tl" viewBox="0 0 220 220" aria-hidden="true"><use href="#spray"/></svg>
+    <svg class="orchid-corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#spray"/></svg>
+    <div class="label">Jemputan</div>
     <h1>Majlis<br>Doa Selamat</h1>
-    <div class="umrah">✈️ Menunaikan Umrah 🕋</div>
+    <div class="sub">sempena menunaikan umrah</div>
     <div class="who script">Shafari &amp; Zuliyana</div>
-    <div class="when">SABTU • 26.12.2026</div>
-    <button class="btn" id="openBtn" type="button">💌 Buka Jemputan</button>
-    <div class="tap">Tekan untuk buka</div>
+    <div class="when">SABTU · 26 · 12 · 2026</div>
+    <button class="btn" id="openBtn" type="button">Buka Jemputan</button>
   </div>
 </div>
 
 <main>
-  <!-- Opening -->
-  <section class="panel" id="utama">
+  <section class="hero">
     <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-    <span class="chip">Jemputan</span>
-    <h2>Majlis Doa Selamat</h2>
-    <p class="fun" style="color:var(--coral);font-weight:600">Sempena Menunaikan Umrah</p>
-    <div class="names" style="margin-top:1rem">
-      <span class="script">Shafari</span>
-      <span class="full">Shafari bin Yahaya</span>
+    <div class="label">Majlis</div>
+    <h2>Doa Selamat</h2>
+    <div class="sub">sempena menunaikan umrah</div>
+    <div class="names">
+      <span class="script">Shafari</span><span class="full">Shafari bin Yahaya</span>
       <span class="amp">&amp;</span>
-      <span class="script">Zuliyana</span>
-      <span class="full">Zuliyana binti Abu Rahim</span>
+      <span class="script">Zuliyana</span><span class="full">Zuliyana binti Abu Rahim</span>
     </div>
+    <div class="scroll-hint">LEBIH LANJUT ↓</div>
   </section>
 
-  <!-- Invitation -->
-  <section class="panel reveal">
-    <span class="emoji">🤲</span>
-    <p style="font-weight:800">Assalamualaikum warahmatullahi wabarakatuh</p>
+  <section class="sheet reveal">
+    <div class="label">Assalamualaikum w.b.t.</div>
+    <div class="rule"><svg><use href="#sprig"/></svg></div>
     <p>Dengan penuh rasa kesyukuran ke hadrat Ilahi, kami dengan segala hormatnya menjemput</p>
-    <p class="hon">Dato' | Datin | Tuan | Puan | Encik | Cik</p>
+    <p class="hon">DATO' · DATIN · TUAN · PUAN · ENCIK · CIK</p>
     <p>seisi keluarga hadir ke Majlis Doa Selamat sempena pemergian kami menunaikan ibadah umrah.</p>
     <p class="soft">Kehadiran dan doa restu tuan/puan amatlah kami hargai.</p>
   </section>
 
-  <!-- Details -->
-  <section class="panel reveal" id="butiran">
-    <span class="chip">Bila?</span>
-    <div class="date-big"><span class="side">Sabtu</span><span class="d">26</span><span class="side">Dis<br>2026</span></div>
-    <div class="timeline">
-      <div><span class="ic">📿</span><span><b>Bacaan Doa</b><small>Bermula 8.30 pagi</small></span></div>
-      <div><span class="ic">🍛</span><span><b>Jamuan</b><small>9.00 – 10.30 pagi</small></span></div>
+  <section class="sheet reveal" id="butiran">
+    <div class="label">Tarikh &amp; Masa</div>
+    <div class="date"><span class="side">Sabtu</span><span class="d">26</span><span class="side">Dis 2026</span></div>
+    <div class="sched">
+      <div><b>Bacaan Doa</b><span>8.30 PAGI</span></div>
+      <div><b>Jamuan</b><span>9.00 – 10.30 PAGI</span></div>
     </div>
     <div class="countdown" id="countdown" aria-live="polite">
       <div><b id="cd-d">0</b><span>Hari</span></div>
@@ -212,93 +249,81 @@
       <div><b id="cd-m">0</b><span>Minit</span></div>
       <div><b id="cd-s">0</b><span>Saat</span></div>
     </div>
-    <p id="cd-done" class="soft hidden" style="margin-top:1rem">Majlis sedang / telah berlangsung. Terima kasih! 💛</p>
-    <div class="row">
-      <a class="btn light" id="gcal" target="_blank" rel="noopener">📅 Google Calendar</a>
-      <a class="btn light" id="ics" download="Majlis-Doa-Selamat.ics">🗓️ Apple / Outlook</a>
+    <p id="cd-done" class="soft hidden" style="margin-top:1.2rem">Majlis sedang / telah berlangsung. Terima kasih.</p>
+    <div class="two">
+      <a class="btn outline" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn outline" id="ics" download="Majlis-Doa-Selamat.ics">Apple / Outlook</a>
     </div>
   </section>
 
-  <!-- Location -->
-  <section class="panel reveal" id="lokasi">
-    <span class="chip">Di mana?</span>
-    <h2>Lokasi Majlis</h2>
-    <p class="addr">📍 No 76, Jln Anggek,<br>Kg Tersusun Kopisan Baru,<br>31600 Gopeng, Perak</p>
+  <section class="sheet reveal" id="lokasi">
+    <div class="label">Lokasi</div>
+    <h3>Alamat Majlis</h3>
+    <p class="addr">No 76, Jln Anggek,<br>Kg Tersusun Kopisan Baru,<br>31600 Gopeng, Perak</p>
     <iframe class="map" id="mapFrame" title="Peta lokasi majlis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <div class="row">
-      <a class="btn teal" id="gmaps" target="_blank" rel="noopener">🗺️ Google Maps</a>
-      <a class="btn waze" id="waze" target="_blank" rel="noopener">🚗 Waze</a>
+    <div class="two">
+      <a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn" id="waze" target="_blank" rel="noopener">Waze</a>
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section class="panel reveal" id="rsvp">
-    <span class="emoji">💌</span>
-    <span class="chip">RSVP</span>
-    <h2>Sahkan Kehadiran</h2>
-    <p>Mohon maklumkan kehadiran untuk memudahkan urusan jamuan. Setiap jawapan sangat bermakna! 😊</p>
+  <section class="sheet reveal" id="rsvp">
+    <div class="label">R.S.V.P</div>
+    <h3>Sahkan Kehadiran</h3>
+    <p class="soft">Mohon maklumkan kehadiran tuan/puan bagi memudahkan urusan jamuan.</p>
     <form id="rsvpForm" novalidate>
+      <div><label class="f-label" for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required maxlength="80"></div>
+      <div><label class="f-label" for="telefon">No. Telefon</label><input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="cth: 012-345 6789"></div>
       <div>
-        <label for="nama">Nama</label>
-        <input id="nama" name="nama" autocomplete="name" required maxlength="80">
-      </div>
-      <div>
-        <label for="telefon">No. Telefon</label>
-        <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="cth: 012-345 6789">
-      </div>
-      <div>
-        <label>Kehadiran</label>
+        <span class="f-label">Kehadiran</span>
         <div class="choice">
-          <input type="radio" id="hadir" name="kehadiran" value="Hadir" checked>
-          <label class="opt" for="hadir">🙋 Hadir</label>
-          <input type="radio" id="tidak" name="kehadiran" value="Tidak Hadir">
-          <label class="opt" for="tidak">🙏 Tidak Hadir</label>
+          <input type="radio" id="hadir" name="kehadiran" value="Hadir" checked><label for="hadir">Hadir</label>
+          <input type="radio" id="tidak" name="kehadiran" value="Tidak Hadir"><label for="tidak">Tidak Hadir</label>
         </div>
       </div>
       <div id="paxWrap">
-        <label id="paxLbl">Bilangan Orang (termasuk anda)</label>
+        <span class="f-label" id="paxLbl">Bilangan Orang (termasuk anda)</span>
         <div class="stepper" role="group" aria-labelledby="paxLbl">
           <button type="button" id="paxMinus" aria-label="Kurang">−</button>
           <output id="paxOut" aria-live="polite">1 orang</output>
           <button type="button" id="paxPlus" aria-label="Tambah">+</button>
         </div>
       </div>
-      <div>
-        <label for="ucapan">Ucapan / Doa (pilihan)</label>
-        <textarea id="ucapan" name="ucapan" rows="3" maxlength="500"></textarea>
-      </div>
-      <button class="btn" type="submit" id="submitBtn">🚀 Hantar RSVP</button>
+      <div><label class="f-label" for="ucapan">Ucapan / Doa (pilihan)</label><textarea id="ucapan" name="ucapan" rows="3" maxlength="500"></textarea></div>
+      <button class="btn" type="submit" id="submitBtn">Hantar RSVP</button>
     </form>
     <div id="rsvpMsg" class="msg hidden" role="status"></div>
   </section>
 
-  <!-- Doa -->
-  <section class="panel reveal doa">
-    <span class="emoji">🕋</span>
+  <section class="sheet reveal doa">
+    <div class="label">Doa</div>
+    <div class="rule"><svg><use href="#sprig"/></svg></div>
     <div class="ar">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ</div>
     <p class="soft">"Wahai Tuhan kami, terimalah daripada kami (amalan kami); sesungguhnya Engkaulah Yang Maha Mendengar, lagi Maha Mengetahui."</p>
-    <p class="chip" style="margin-top:.8rem">Al-Baqarah : 127</p>
+    <p class="label" style="margin-top:1rem">Al-Baqarah · 127</p>
   </section>
 
-  <!-- Contact -->
-  <section class="panel reveal contact" id="hubungi">
-    <span class="chip">Hubungi</span>
-    <h2>Ada Pertanyaan?</h2>
+  <section class="sheet reveal contact" id="hubungi">
+    <div class="label">Hubungi</div>
+    <h3>Pertanyaan</h3>
     <a class="wa" id="waLink" target="_blank" rel="noopener">
       <span><span class="who">En Shafari bin Yahaya</span><br><span class="num">+60 18-228 9770</span></span>
-      <span class="ic" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></span>
+      <span class="ic" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></span>
     </a>
-    <div class="row"><a class="btn light" id="telLink">📞 Panggil</a></div>
+    <div class="stack"><a class="btn outline" id="telLink">Panggil</a></div>
   </section>
 
-  <footer>Terima kasih atas doa dan kehadiran anda 💛</footer>
+  <footer>
+    <div class="label">Terima kasih</div>
+    <div class="script">Shafari &amp; Zuliyana</div>
+  </footer>
 </main>
 
 <nav class="bar" aria-label="Pautan pantas">
-  <a href="#butiran"><span class="i">📅</span>Tarikh</a>
-  <a href="#lokasi"><span class="i">📍</span>Lokasi</a>
-  <a href="#rsvp"><span class="i">💌</span>RSVP</a>
-  <a id="barWa" target="_blank" rel="noopener"><span class="i">💬</span>Hubungi</a>
+  <a href="#butiran"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tarikh</a>
+  <a href="#lokasi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lokasi</a>
+  <a href="#rsvp"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>RSVP</a>
+  <a id="barWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Hubungi</a>
 </nav>
 
 <script>
@@ -309,31 +334,39 @@ const WA_NUMBER = "60182289770";            // En Shafari bin Yahaya
 const EVENT_START = "2026-12-26T08:30:00+08:00";
 const ADDRESS = "No 76, Jln Anggek, Kg Tersusun Kopisan Baru, 31600 Gopeng, Perak";
 const MAX_PAX = 10;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ===== Confetti ===== */
-const cv = document.getElementById("confetti"), cx = cv.getContext("2d");
-let bits = [], raf = 0;
-function confetti(n = 140){
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+/* ===== Parallax ===== */
+const layers = [...document.querySelectorAll(".scene [data-speed]")];
+let ticking = false;
+function parallax(){ const y = scrollY; layers.forEach(l => l.style.translate = "0 " + (-y * l.dataset.speed).toFixed(1) + "px"); ticking = false; }
+if (!reduced) addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, {passive:true});
+
+/* ===== Falling orchid petals ===== */
+const cv = document.getElementById("petals"), cx = cv.getContext("2d");
+let petals = [], raf = 0;
+function petalShower(n = 45){
+  if (reduced) return;
   cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ["#ff7a59","#f0a91b","#14b3a6","#0e8a8c","#ffb4c2","#ffd166"];
-  for (let i = 0; i < n; i++) bits.push({x: innerWidth/2 + (Math.random()-.5)*120, y: innerHeight*.45, vx:(Math.random()-.5)*12, vy:-Math.random()*13-4,
-    s: Math.random()*7+4, c: cols[i % cols.length], r: Math.random()*6, vr:(Math.random()-.5)*.3, life: 0});
-  if (!raf) loop();
+  const cols = ["#f7bfd4","#e88bb0","#fbe1ea","#d9709c"];
+  for (let i = 0; i < n; i++) petals.push({x: Math.random()*innerWidth, y: -20 - Math.random()*innerHeight*.6, s: 6 + Math.random()*7,
+    vy: 1 + Math.random()*1.4, sw: Math.random()*Math.PI*2, r: Math.random()*6, vr: (Math.random()-.5)*.05, c: cols[i % cols.length]});
+  if (!raf) drawPetals();
 }
-function loop(){
+function drawPetals(){
   cx.clearRect(0,0,cv.width,cv.height);
-  bits.forEach(b => { b.vy += .32; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life++;
-    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); cx.restore(); });
-  bits = bits.filter(b => b.y < cv.height + 20 && b.life < 400);
-  raf = bits.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height), 0);
+  petals.forEach(p => { p.y += p.vy; p.sw += .03; p.x += Math.sin(p.sw)*.8; p.r += p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.globalAlpha = .85;
+    cx.beginPath(); cx.ellipse(0,0,p.s,p.s*.6,0,0,Math.PI*2); cx.fill(); cx.restore(); });
+  petals = petals.filter(p => p.y < cv.height + 20);
+  raf = petals.length ? requestAnimationFrame(drawPetals) : (cx.clearRect(0,0,cv.width,cv.height), 0);
 }
 
 /* ===== Cover ===== */
 document.getElementById("openBtn").addEventListener("click", () => {
   document.getElementById("cover").classList.add("open");
   document.body.classList.remove("locked");
-  setTimeout(() => confetti(), 350);
+  setTimeout(() => petalShower(), 300);
 });
 
 /* ===== Reveal on scroll ===== */
@@ -353,7 +386,7 @@ document.getElementById("barWa").href = waHello;
 document.getElementById("telLink").href = "tel:+" + WA_NUMBER;
 
 const title = "Majlis Doa Selamat - Umrah Shafari & Zuliyana";
-const details = "Bacaan Doa bermula 8.30 pagi. Jamuan 9.00 - 10.30 pagi.\nJemputan: https://mfaizzz.github.io/doa-selamat/";
+const details = "Bacaan Doa bermula 8.30 pagi. Jamuan 9.00 - 10.30 pagi.\nJemputan: https://tinyurl.com/DoaSelamatEnShafari";
 document.getElementById("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
   + "&text=" + encodeURIComponent(title) + "&dates=20261226T003000Z/20261226T023000Z&ctz=Asia/Kuala_Lumpur"
   + "&details=" + encodeURIComponent(details) + "&location=" + q;
@@ -396,11 +429,11 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const data = { nama: form.nama.value.trim(), telefon: form.telefon.value.trim(), kehadiran: form.kehadiran.value,
     pax: form.kehadiran.value === "Hadir" ? pax : 0, ucapan: form.ucapan.value.trim() };
-  if (!data.nama) { form.nama.focus(); return show("err", "Sila isi nama anda 🙂"); }
-  if (!/^\+?[0-9\s-]{9,20}$/.test(data.telefon)) { form.telefon.focus(); return show("err", "Sila isi nombor telefon yang sah 🙂"); }
+  if (!data.nama) { form.nama.focus(); return show("err", "Sila isi nama anda."); }
+  if (!/^\+?[0-9\s-]{9,20}$/.test(data.telefon)) { form.telefon.focus(); return show("err", "Sila isi nombor telefon yang sah."); }
 
-  const fallback = '<br><a class="btn teal" target="_blank" rel="noopener" href="' + waFallbackLink(data) + '">💬 Hantar RSVP melalui WhatsApp</a>';
-  if (!RSVP_ENDPOINT) return show("err", "Sila hantar RSVP anda melalui WhatsApp ya." + fallback);
+  const fallback = '<br><a class="btn" target="_blank" rel="noopener" href="' + waFallbackLink(data) + '">Hantar melalui WhatsApp</a>';
+  if (!RSVP_ENDPOINT) return show("err", "Sila hantar RSVP anda melalui WhatsApp." + fallback);
 
   btn.disabled = true; btn.textContent = "Menghantar...";
   try {
@@ -409,13 +442,13 @@ form.addEventListener("submit", async e => {
     if (!out.ok) throw new Error(out.error || "failed");
     form.classList.add("hidden");
     show("ok", data.kehadiran === "Hadir"
-      ? "🎉 Terima kasih, " + escapeHtml(data.nama) + "!<br>Kehadiran " + data.pax + " orang telah direkodkan. Jumpa di majlis nanti!"
-      : "💛 Terima kasih, " + escapeHtml(data.nama) + ".<br>Maklum balas anda telah direkodkan. Doa anda amat kami hargai.");
-    confetti(180);
+      ? "Terima kasih, <b>" + escapeHtml(data.nama) + "</b>.<br>Kehadiran " + data.pax + " orang telah direkodkan. Jumpa di majlis nanti."
+      : "Terima kasih, <b>" + escapeHtml(data.nama) + "</b>.<br>Maklum balas anda telah direkodkan. Doa anda amat kami hargai.");
+    petalShower(60);
   } catch (err) {
     show("err", "Maaf, RSVP tidak dapat dihantar sekarang. Cuba lagi atau hantar melalui WhatsApp." + fallback);
   } finally {
-    btn.disabled = false; btn.textContent = "🚀 Hantar RSVP";
+    btn.disabled = false; btn.textContent = "Hantar RSVP";
   }
 });
 </script>
