@@ -275,7 +275,7 @@
   <section class="sheet reveal" id="lokasi">
     <div class="label">Lokasi</div>
     <h3>Alamat Majlis</h3>
-    <p class="addr">No 76, Jln Anggek,<br>Kg Tersusun Kopisan Baru,<br>31600 Gopeng, Perak</p>
+    <p class="addr">No 76, Jalan Anggerik,<br>Kg Tersusun Kopisan Baru,<br>31600 Gopeng, Perak</p>
     <iframe class="map" id="mapFrame" title="Peta lokasi majlis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="two">
       <a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a>
@@ -348,7 +348,8 @@
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwIXGGVZT5zPDMsrfSlBdJ1se1qPdpCQR7Adj5_CsL15ytni_47k_K-aL5Pkf3_iQlIeQ/exec";
 const WA_NUMBER = "60182289770";            // En Shafari bin Yahaya
 const EVENT_START = "2026-12-26T08:30:00+08:00";
-const ADDRESS = "No 76, Jln Anggek, Kg Tersusun Kopisan Baru, 31600 Gopeng, Perak";
+const ADDRESS = "No 76, Jalan Anggerik, Kg Tersusun Kopisan Baru, 31600 Gopeng, Perak";
+const NAV_QUERY = "76 Jalan Anggerik, Gopeng, Perak"; // the form Waze resolves to the house
 const MAX_PAX = 10;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -428,10 +429,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ===== Links ===== */
-const q = encodeURIComponent(ADDRESS);
-document.getElementById("gmaps").href = "https://www.google.com/maps/search/?api=1&query=" + q;
-document.getElementById("waze").href = "https://waze.com/ul?q=" + q + "&navigate=yes";
-document.getElementById("mapFrame").src = "https://maps.google.com/maps?q=" + q + "&z=16&output=embed";
+const q = encodeURIComponent(ADDRESS), nq = encodeURIComponent(NAV_QUERY);
+document.getElementById("gmaps").href = "https://www.google.com/maps/search/?api=1&query=" + nq;
+document.getElementById("waze").href = "https://waze.com/ul?q=" + nq + "&navigate=yes";
+document.getElementById("mapFrame").src = "https://maps.google.com/maps?q=" + nq + "&z=16&output=embed";
 
 const waBase = "https://wa.me/" + WA_NUMBER;
 const waHello = waBase + "?text=" + encodeURIComponent("Assalamualaikum En Shafari, berkenaan Majlis Doa Selamat pada 26/12/2026.");
