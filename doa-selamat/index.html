@@ -389,15 +389,15 @@ window.onYouTubeIframeAPIReady = () => {
     events: {
       onReady: () => { ytReady = true; if (wantMusic) startYT(); },
       onStateChange: e => {
-        if (e.data === YT.PlayerState.PLAYING) setMusicUI(true);
+        if (e.data === YT.PlayerState.PLAYING) { setMusicUI(true); if (yt.getCurrentTime() < YT_START - 2) yt.seekTo(YT_START, true); }
         else if (e.data === YT.PlayerState.PAUSED) setMusicUI(false);
-        else if (e.data === YT.PlayerState.ENDED) { yt.seekTo(YT_START, true); yt.playVideo(); }
+        else if (e.data === YT.PlayerState.ENDED) yt.loadVideoById({ videoId: YT_ID, startSeconds: YT_START });
       },
       onError: () => { ytFailed = true; if (wantMusic) startLocal(); }
     } });
 };
 (function(){ const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; t.onerror = ytGiveUp; document.head.appendChild(t); })();
-function startYT(){ yt.unMute(); yt.setVolume(80); yt.seekTo(YT_START, true); yt.playVideo(); }
+function startYT(){ yt.unMute(); yt.setVolume(80); yt.loadVideoById({ videoId: YT_ID, startSeconds: YT_START }); }
 function startLocal(){ bgm.volume = .7; bgm.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false)); }
 function playMusic(){
   wantMusic = true;
