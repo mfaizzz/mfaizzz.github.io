@@ -422,7 +422,10 @@ document.getElementById("openBtn").addEventListener("click", () => {
   document.getElementById("cover").classList.add("open");
   document.body.classList.remove("locked");
   setTimeout(() => petalShower(), 300);
+  const target = location.hash && document.querySelector(location.hash);
+  if (target) setTimeout(() => target.scrollIntoView({behavior: "smooth", block: "start"}), 450);
 });
+if (location.hash) history.scrollRestoration = "manual";
 
 /* ===== Reveal on scroll ===== */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
